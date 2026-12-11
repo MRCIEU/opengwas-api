@@ -63,7 +63,8 @@ class UniqueNode(dict):
 
         tx = Neo4j.get_db()
         results = tx.run(
-            "MATCH (n:" + cls.get_node_label() + " {" + cls._UID_KEY + ": '" + uid + "'}) RETURN n;"
+            "MATCH (n:" + cls.get_node_label() + " {" + cls._UID_KEY + ": $uid}) RETURN n;",
+            uid=uid
         )
         result = results.single()
 
